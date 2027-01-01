@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rishav Raj, BuildLabs</title>
+<meta name="description" content="Rishav Raj makes Android apps and websites under the name BuildLabs: PetPal, Chronicles of the RIFT, SunnySide Down, Guess That and ResumeForge.">
+<link rel="icon" href="img/egg.webp">
+<style>
+  @font-face { font-family: Nunito; src: url(nunito.ttf); font-weight: 200 1000; font-display: swap }
+  :root { color-scheme: light; --night: #27236b; --sun: #ffc42e; --ink: #201a4d }
+  * { box-sizing: border-box; min-width: 0 }
+  body { margin: 0; background: #fff; color: var(--ink); font: 500 18px/1.55 Nunito, system-ui, sans-serif; overflow-x: clip }
+  header, section { padding-inline: max(5vw, 20px) }
+  .in { max-width: 1200px; margin: 0 auto }
+  img { max-width: 100%; height: auto; display: block }
+  a { color: inherit; text-underline-offset: 4px }
+  a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
+  h1, h2 { line-height: 1.05; font-weight: 900; letter-spacing: -.015em; margin: 0; text-wrap: balance }
+  h2 { font-size: clamp(34px, 4.6vw, 52px) }
+  p { margin: 16px 0 0; max-width: 32em }
+  .btn { display: inline-block; margin-top: 26px; padding: 13px 24px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 800; text-decoration: none }
+  .phone { border-radius: 30px; border: 7px solid #100d33; background: #100d33 }
+
+  header { background: var(--night); color: #fff; overflow: hidden }
+  nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 18px }
+  nav b { font-size: 22px; font-weight: 900 }
+  nav span { display: flex; gap: 22px }
+  nav a { padding: 11px 0; font-weight: 700; text-decoration: none }
+  nav a:hover { text-decoration: underline }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 4vw; align-items: center }
+  h1 { font-size: clamp(44px, 6.4vw, 76px) }
+  .hero p { font-size: 21px }
+  .hero .btn { background: var(--sun); color: var(--ink) }
+  .fan { display: flex; justify-content: center; height: clamp(440px, 46vw, 590px); padding-top: 24px }
+  .fan .phone { width: 41%; height: max-content; flex: none }
+  .fan .phone:nth-child(1) { margin: 96px -9% 0 0 }
+  .fan .phone:nth-child(2) { position: relative; z-index: 1 }
+  .fan .phone:nth-child(3) { margin: 96px 0 0 -9% }
+
+  .pet { background: var(--sun); padding-block: clamp(56px, 7vw, 96px) }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 6vw }
+  .two ul { margin: 0; padding: 0; list-style: none }
+  .two li { padding: 11px 0; border-bottom: 2px solid #201a4d33; font-weight: 700 }
+  .shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 48px }
+  figure { margin: 0 }
+  figcaption { font-weight: 800; margin-top: 12px }
+
+  .job { padding-block: clamp(48px, 6vw, 88px) }
+  .job .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 5vw; align-items: center }
+  .job img { border-radius: 16px; width: 100% }
+  .flip .in { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) }
+  .flip img { order: -1 }
+  .rift { background: #140f2e; color: #fff }
+  .rift .btn { background: #fff; color: #140f2e }
+  .sunny { background: #ff9a1f }
+  .guess { background: #c8102e; color: #fff }
+  .guess .btn { background: #fff; color: #7d0519 }
+  .resume { background: #0d6f66; color: #fff }
+  .resume .btn { background: #fff; color: #084a44 }
+
+  .me { padding-block: clamp(56px, 7vw, 96px) }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 26px; font-weight: 800; font-size: 20px }
+  dl { margin: 0 }
+  dt { font-weight: 900; font-size: 21px }
+  dd { margin: 2px 0 22px }
+  .write { background: var(--sun); padding-block: clamp(56px, 7vw, 96px) }
+  .write ul { list-style: none; margin: 28px 0 0; padding: 0 }
+  .write li { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; border-top: 2px solid #201a4d33 }
+  .write li span { flex: none }
+  .write li a { padding: 15px 0; font-weight: 800; font-size: clamp(18px, 2vw, 23px); line-height: 1.3; text-decoration: none }
+  .write li a:hover { text-decoration: underline }
+  .end { background: var(--night); color: #fff; padding-block: clamp(56px, 7vw, 96px) 28px }
+  .mail { display: inline-block; margin-top: 18px; font-size: clamp(22px, 4.6vw, 50px); font-weight: 900; color: var(--sun); overflow-wrap: anywhere }
+  .end small { display: block; margin-top: 64px; font-size: 15px }
+
+  @media (max-width: 760px) {
+    .hero, .two, .job .in, .flip .in { grid-template-columns: minmax(0, 1fr) }
+    .hero { padding-top: 36px }
+    .flip img { order: 0 }
+    .fan { height: 84vw; max-height: 620px; padding-top: 10px }
+    .fan .phone:nth-child(1), .fan .phone:nth-child(3) { margin-top: 56px }
+    .phone { border-width: 5px; border-radius: 20px }
+    .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; margin-top: 34px }
+    nav { flex-wrap: wrap; gap: 0 16px } nav span { gap: 18px }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <nav><b>BuildLabs</b><span><a href="#work">Work</a><a href="#about">About</a><a href="#writing">Writing</a><a href="#contact">Contact</a></span></nav>
+    <div class="hero">
+      <div>
+        <h1>Rishav Raj</h1>
+        <p>I'm a senior software engineer. I work on Android, from system level to finished apps, and on products that use AI. What I make on my own, I publish as BuildLabs.</p>
+        <a class="btn" href="#work">See my work</a>
+      </div>
+      <div class="fan">
+        <img class="phone" src="img/learn.webp" width="540" height="1090" alt="PetPal's classroom with lessons to choose from">
+        <img class="phone" src="img/home.webp" width="540" height="1090" alt="A fox called Milo in its living room in PetPal">
+        <img class="phone" src="img/sleep.webp" width="540" height="1090" alt="The fox asleep in bed at night in PetPal">
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+<section class="pet" id="work">
+  <div class="in">
+    <div class="two">
+      <div>
+        <h2>PetPal</h2>
+        <p>Children hatch a pet and look after it. It grows stronger when they do good things for real, like brushing their teeth, reading or tidying up.</p>
+        <p><b>Android app, coming to Google Play.</b></p>
+      </div>
+      <ul>
+        <li>No ads, and nothing to buy</li>
+        <li>The child's name and birthday stay on the phone</li>
+        <li>It keeps no sound, and never repeats what a child says</li>
+        <li>For children, usage counts stay off until a grown-up allows them</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <figure><img class="phone" src="img/ask.webp" width="540" height="1090" alt="Asking the pet a question"><figcaption>Ask it anything</figcaption></figure>
+      <figure><img class="phone" src="img/day.webp" width="540" height="1090" alt="A child's tasks for the day"><figcaption>Do small daily tasks</figcaption></figure>
+      <figure><img class="phone" src="img/games.webp" width="540" height="1090" alt="A grid of games"><figcaption>Play 28 games</figcaption></figure>
+      <figure><img class="phone" src="img/learn.webp" width="540" height="1090" alt="Lessons by subject"><figcaption>Learn a little each day</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="job rift flip">
+  <div class="in">
+    <div>
+      <h2>Chronicles of the RIFT</h2>
+      <p>A turn-based card duel for 2 to 6 players, live online. Rivals see your units, but not whether they're set to attack or defend, so every attack is a gamble.</p>
+      <a class="btn" href="https://chronicles-of-the-rift.vercel.app">Enter the arena</a>
+    </div>
+    <img src="img/rift.webp" width="1200" height="750" alt="The opening screen of Chronicles of the RIFT">
+  </div>
+</section>
+<section class="job sunny">
+  <div class="in">
+    <div>
+      <h2>SunnySide Down</h2>
+      <p>Which side of the bus gets the sun? Enter your trip and it works out the shadier side, for cars, buses, trains and flights.</p>
+      <a class="btn" href="https://sunny-side-down.vercel.app">Plan a trip</a>
+    </div>
+    <img src="img/sunny.webp" width="1200" height="937" alt="SunnySide Down showing the shadier side for a drive from Bengaluru to Mysuru">
+  </div>
+</section>
+<section class="job guess flip">
+  <div class="in">
+    <div>
+      <h2>Guess That</h2>
+      <p>Name the player or team from a pixelated or zoomed-in picture. There are 8 sports and 10 levels, and it gets hard.</p>
+      <a class="btn" href="https://guess-that-sports.vercel.app">Play it</a>
+    </div>
+    <img src="img/guess.webp" width="1200" height="750" alt="Guess That's start page with eight sports">
+  </div>
+</section>
+<section class="job resume">
+  <div class="in">
+    <div>
+      <h2>ResumeForge</h2>
+      <p>Upload a resume and paste a job description. It gives you a score and shows which keywords are missing.</p>
+      <a class="btn" href="https://resumeforge-iota.vercel.app">Check a resume</a>
+    </div>
+    <img src="img/resume.webp" width="1200" height="672" alt="ResumeForge with an example score of 86">
+  </div>
+</section>
+<section class="me" id="about">
+  <div class="in two">
+    <div>
+      <h2>About me</h2>
+      <p>I like building things that ship cleanly, scale well and feel good to use.</p>
+      <p>I'm a storyteller who understands users and tries to reach them through my work. To me that means strong ownership, thoughtful product decisions, and code that's still easy to maintain long after the launch.</p>
+      <p class="links"><a href="https://www.linkedin.com/in/raj-rishav11/">LinkedIn</a> <a href="https://github.com/Lucif3r1101">GitHub</a> <a href="https://why-rishav.medium.com/">Medium</a></p>
+    </div>
+    <dl>
+      <dt>Android</dt><dd>Kotlin, Java, Jetpack Compose, and AOSP, the system underneath</dd>
+      <dt>Phone makers</dt><dd>OEM integrations: software that ships as part of the phone</dd>
+      <dt>AI</dt><dd>Python, LLMs and generative AI in products people use</dd>
+      <dt>Web and cross-platform</dt><dd>React, React Native and TypeScript, with the servers behind them</dd>
+    </dl>
+  </div>
+</section>
+<section class="write" id="writing">
+  <div class="in">
+    <h2>Things I've written</h2>
+    <ul>
+      <li><a href="https://why-rishav.medium.com/a-practical-guide-to-prompting-how-growth-sales-and-marketing-teams-can-get-more-from-ai-ec8ee96a7bca">A practical guide to prompting for growth, sales and marketing teams</a><span>2026</span></li>
+      <li><a href="https://why-rishav.medium.com/you-just-want-attention-understanding-llms-from-first-principles-c8cde65527d0">You just want attention: understanding LLMs from first principles</a><span>2026</span></li>
+      <li><a href="https://why-rishav.medium.com/building-and-flashing-aosp-on-pixel-9a-a-complete-developer-guide-07560f232681">Building and flashing AOSP on Pixel 9a</a><span>2026</span></li>
+      <li><a href="https://why-rishav.medium.com/kotlin-contracts-67a7f840c464">Kotlin contracts</a><span>2026</span></li>
+      <li><a href="https://why-rishav.medium.com/cracking-the-code-a-beginners-adventure-into-native-development-with-android-ndk-part-a-a0bab6bea51a">A beginner's adventure into native development with the Android NDK</a><span>2024</span></li>
+      <li><a href="https://why-rishav.medium.com/android-build-systems-part-1-b6b7ec9f409f">Android build systems</a><span>2023</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+<section class="end" id="contact">
+  <div class="in">
+    <h2>Say hello</h2>
+    <p>Questions about an app, ideas, or something that's broken:</p>
+    <a class="mail" href="mailto:buildlabs.hq@gmail.com">buildlabs.hq@gmail.com</a>
+    <small>© 2027 Rishav Raj, BuildLabs</small>
+  </div>
+</section>
+</body>
+</html>
